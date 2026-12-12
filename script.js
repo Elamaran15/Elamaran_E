@@ -516,12 +516,14 @@
      ========================================================= */
   function initMission() {
     const words = split($('.mission__text'), 'light');
-    const light = split($('.farmer__light'), 'light');
+    const farmer = $('.farmer');
+    const light = farmer ? split($('.farmer__light'), 'light') : [];
     if (!MOTION) return;
     gsap.fromTo(words, { opacity: .12 }, {
       opacity: 1, stagger: .035, duration: .6, ease: 'power2.out',
       scrollTrigger: { trigger: '.mission__text', start: 'top 70%', toggleActions: 'play none none none' },
     });
+    if (!farmer) return;
     gsap.fromTo('.farmer__stem', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.farmer', start: 'top 80%', end: 'top 30%', scrub: true } });
     gsap.from('.farmer__quote, .farmer__punch', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .15, scrollTrigger: { trigger: '.farmer', start: 'top 80%', once: true } });
     gsap.fromTo(light, { opacity: .25 }, { opacity: 1, stagger: .08, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: '.farmer__quote', start: 'top 70%', toggleActions: 'play none none none' } });

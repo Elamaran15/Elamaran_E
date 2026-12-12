@@ -662,6 +662,15 @@
     $$('main > section, footer').forEach((s) => io.observe(s));
   }
 
+  /* Heap-Analyzer demo: load and play only while on screen; reduced motion keeps the poster */
+  function initHeapVideo() {
+    const v = $('.heap-demo__video');
+    if (!v || mq.reduce.matches || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: .35 }).observe(v);
+  }
+
   function initDepth() {
     const cards = $$('.work__stack .case, .bankly .case, .pillar:not(.pillar--end), .itemcard');
     if (!MOTION) return;
@@ -1177,6 +1186,7 @@
     safe('clock', initClock);
     safe('hud', initHud);
     safe('offscreen', initOffscreenPause);
+    safe('heapVideo', initHeapVideo);
     safe('calm', initCalmFades);
     initPreloader(heroIntro);
 

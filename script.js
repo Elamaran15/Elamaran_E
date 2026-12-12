@@ -420,8 +420,10 @@
 
     // Procedural "orbit": scroll drives a full 360°, plus a slow idle drift so it always breathes.
     // Only transforms are touched (no gradient repaints), and only while the hero is on screen.
+    // Touch devices skip the per-frame orbit (SVG attribute writes repaint the orbit every frame).
+    const lite = !mq.fine.matches;
     gsap.ticker.add((time) => {
-      if (!visible || hero.classList.contains('has-seq') || hero.classList.contains('has-video')) return;
+      if (lite || !visible || hero.classList.contains('has-seq') || hero.classList.contains('has-video')) return;
       const deg = p * 360 + time * 8;
       const a = deg * Math.PI / 180;
       rim.style.transform = `rotate(${deg + 20}deg)`;
@@ -434,12 +436,14 @@
       portrait.style.translate = `${Math.sin(a) * 1.2}% 0`;
     });
 
-    const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
     tl.to('.hero__name-inner', { scaleX: 1.16, transformOrigin: '50% 50%', duration: .5, ease: 'none' }, 0)
-      .to('.hero__name', { yPercent: -60, opacity: 0, duration: .45, ease: 'power2.out' }, .3)
-      .to('.hero-fb__portrait', { scale: 1.08, duration: 1, ease: 'none' }, 0)
-      .to('.hero__headline', { y: -40, duration: .6, ease: 'none' }, .2)
-      .fromTo('.hero__scan', { top: '0%', opacity: 0 }, { top: '100%', opacity: 1, duration: .2, ease: 'none' }, .42)
+      .to('.hero__name', { yPercent: -60, opacity: 0, duration: .45, ease: 'power2.out' }, .3);
+    // Scaling the masked, filtered portrait re-rasterises it every frame; phones keep it still.
+    if (!lite) tl.to('.hero-fb__portrait', { scale: 1.08, duration: 1, ease: 'none' }, 0);
+    tl.to('.hero__headline', { y: -40, duration: .6, ease: 'none' }, .2)
+      // scan line moves with transform (was `top`, a layout property)
+      .fromTo('.hero__scan', { y: 0, opacity: 0 }, { y: () => $('.hero__sticky').offsetHeight, opacity: 1, duration: .2, ease: 'none' }, .42)
       .to('.hero__scan', { opacity: 0, duration: .04 }, .62)
       .to(['.hero__headline', '.hero__bottom', '.hero__label'], { opacity: 0, y: -60, duration: .2, ease: 'power2.out' }, .8);
   }
@@ -466,12 +470,16 @@
       ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => scramble(el) });
     });
 
-    $$('.stats__grid li, .tl, .lab, .story__outro > *, .footer__cols > div, .case__head, .case__info > *, .pillars__head .label, .build__list .cap').forEach((el) => {
+    // On touch devices the cards already swing in (CSS, compositor); skip the per-line GSAP reveals inside them.
+    const inner = mq.fine.matches ? ', .case__head, .case__info > *' : '';
+    $$('.stats__grid li, .tl, .lab, .story__outro > *, .footer__cols > div, .pillars__head .label, .build__list .cap' + inner).forEach((el) => {
       gsap.from(el, { y: 36, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
 
     $$('[data-count]').forEach((el) => {
       const to = parseFloat(el.dataset.count);
+      // Counting rewrites text (a relayout) every frame; on touch devices show the final number.
+      if (!mq.fine.matches) return;
       const o = { v: 0 };
       el.textContent = fmtCount(el, 0);
       gsap.to(o, {
@@ -516,12 +524,14 @@
      ========================================================= */
   function initMission() {
     const words = split($('.mission__text'), 'light');
-    const light = split($('.farmer__light'), 'light');
+    const farmer = $('.farmer');
+    const light = farmer ? split($('.farmer__light'), 'light') : [];
     if (!MOTION) return;
     gsap.fromTo(words, { opacity: .12 }, {
       opacity: 1, stagger: .035, duration: .6, ease: 'power2.out',
       scrollTrigger: { trigger: '.mission__text', start: 'top 70%', toggleActions: 'play none none none' },
     });
+    if (!farmer) return;
     gsap.fromTo('.farmer__stem', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.farmer', start: 'top 80%', end: 'top 30%', scrub: true } });
     gsap.from('.farmer__quote, .farmer__punch', { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .15, scrollTrigger: { trigger: '.farmer', start: 'top 80%', once: true } });
     gsap.fromTo(light, { opacity: .25 }, { opacity: 1, stagger: .08, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: '.farmer__quote', start: 'top 70%', toggleActions: 'play none none none' } });
@@ -660,6 +670,15 @@
       e.target.querySelectorAll('svg').forEach((s) => { if (s.pauseAnimations) off ? s.pauseAnimations() : s.unpauseAnimations(); });
     }), { rootMargin: '150px 0px' });
     $$('main > section, footer').forEach((s) => io.observe(s));
+  }
+
+  /* Heap-Analyzer demo: load and play only while on screen; reduced motion keeps the poster */
+  function initHeapVideo() {
+    const v = $('.heap-demo__video');
+    if (!v || mq.reduce.matches || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); }
+    }), { threshold: .35 }).observe(v);
   }
 
   function initDepth() {
@@ -1177,6 +1196,7 @@
     safe('clock', initClock);
     safe('hud', initHud);
     safe('offscreen', initOffscreenPause);
+    safe('heapVideo', initHeapVideo);
     safe('calm', initCalmFades);
     initPreloader(heroIntro);
 

@@ -302,27 +302,38 @@
       <!-- Heap-Analyzer AI -->
       <article class="case case--heap">
         <header class="case__head">
-          <span class="case__idx mono"><span class="live-dot"></span>building now · personal product · 2026</span>
+          <span class="case__idx mono"><span class="live-dot"></span>v0.3.0 released · open source · 2026</span>
           <h3 class="case__name">Heap-Analyzer AI</h3>
-          <p class="case__sub">Find out why a Java application ran out of memory, on your own machine.</p>
+          <p class="case__sub">OutOfMemoryError? Find the line. A Java heap-dump analyser that runs on your own computer.</p>
         </header>
+        <figure class="heap-demo">
+          <div class="heap-demo__bar mono" aria-hidden="true"><i></i><i></i><i></i><span>Heap-Analyzer AI · incident story</span></div>
+          <video class="heap-demo__video" muted loop playsinline preload="none" poster="assets/heap/heap-walkthrough.jpg" width="960" height="540" aria-label="Heap-Analyzer AI finding the 2.0 GB database result that filled the heap">
+            <source src="assets/heap/heap-walkthrough.mp4" type="video/mp4">
+          </video>
+          <figcaption class="mono">Real run: it names the thread that ran out of memory, the 2.0 GB result that filled the heap, and the line of code.</figcaption>
+        </figure>
         <div class="case__body">
           <div class="case__info">
-            <p>A local-first heap-dump analyser built on my own Rust HPROF engine. It opens a JVM <code>.hprof</code>, works out the dominator tree, retained sizes and shortest GC-root paths, flags leak suspects with fix guidance, and links each one to the exact line in your source code. AI is optional and uses the model you already have (an API key, a local model, Claude Code or Codex CLI, or your own agent over MCP), and a dump never leaves the machine unless you approve exactly what is sent.</p>
+            <p>I built my own Rust engine for JVM heap dumps. Open an <code>.hprof</code> next to your source code and it tells you which thread ran out of memory, what filled it, and opens your code on the exact line. Behind that: dominator tree, retained sizes, GC-root paths and leak detectors ranked by severity. AI is optional (Claude Code, Codex, an API key or a local model), you approve exactly what is sent, and every claim is checked against the dump.</p>
             <ul class="metrics">
-              <li><b data-count="44">44</b><span>PRs merged to the MVP</span></li>
-              <li><b data-count="7">7</b><span>Rust crates: engine, ingest, AI, privacy…</span></li>
-              <li><b data-count="0">0</b><span>network ports opened</span></li>
+              <li><b>3.6 GB</b><span>heap dump analysed locally</span></li>
+              <li><b data-count="95" data-suffix="M">95M</b><span>objects read by the engine</span></li>
+              <li><b data-count="8" data-prefix="~" data-suffix=" s">~8 s</b><span>to reopen it fully analysed</span></li>
             </ul>
-            <p class="stack mono">Rust · Tauri · TypeScript · Monaco · tree-sitter · MCP · Claude / OpenAI / local LLMs</p>
-            <p class="mono case__note">Private repository · demo on request</p>
+            <p class="stack mono">Rust · Tauri · React · TypeScript · Monaco · tree-sitter · MCP · Claude / OpenAI / Gemini / local LLMs</p>
+            <div class="heap-links">
+              <a class="btn btn--ghost" href="https://github.com/Elamaran15/heapanalyzerai" target="_blank" rel="noopener" data-magnetic data-cursor="CODE">View on GitHub ↗</a>
+              <a class="link" href="https://github.com/Elamaran15/heapanalyzerai/releases/latest" target="_blank" rel="noopener">Download v0.3.0 ↗</a>
+            </div>
+            <p class="mono case__note">Desktop app · heapai CLI · MCP server · MIT / Apache-2.0</p>
           </div>
           <ol class="pipe mono" aria-label="How it works">
-            <li><b>.hprof</b><span>heap dump in</span></li>
+            <li><b>.hprof</b><span>heap dump in, nothing uploaded</span></li>
             <li><b>Rust engine</b><span>dominators · retained size · GC roots</span></li>
-            <li><b>Leak suspects</b><span>severity + fix guidance</span></li>
-            <li><b>Your code</b><span>IDE view, go-to-definition</span></li>
-            <li class="pipe__ai"><b>AI, optional</b><span>exact preview · consent · cited claims</span></li>
+            <li><b>Leak detectors</b><span>findings ranked by severity</span></li>
+            <li><b>Your code</b><span>opens on the exact line</span></li>
+            <li class="pipe__ai"><b>AI, optional</b><span>you approve · every claim checked</span></li>
           </ol>
         </div>
       </article>
@@ -395,14 +406,6 @@
         <strong>Great backends are <span class="mission__em">invisible.</span></strong> Nobody notices the payment that cleared, the event that arrived exactly once, or the truck that left on time. <strong>I build for that silence</strong>, and I love the <em class="serif">creative craft</em> it takes to get there.
       </h2>
 
-      <div class="farmer">
-        <span class="farmer__stem" aria-hidden="true"></span>
-        <p class="label label--ember">The farmer's rule</p>
-        <blockquote class="farmer__quote serif">
-          My father is a farmer. He plants, nurtures, and <span class="farmer__light" data-words>shows up every single day</span>, giving 100% without counting the returns.
-        </blockquote>
-        <p class="farmer__punch"><strong>That's how I write software.</strong> Sincerity, ownership, and a passion for learning. The results grow on their own.</p>
-      </div>
     </section>
 
     <!-- ============ 05 PILLARS ============ -->
@@ -466,7 +469,8 @@
           <li class="tl"><span class="tl__year">2023</span><div class="tl__body"><h3>First flight. Onsite in Malaysia. <a class="badge-award" href="#awards" data-thumb="assets/awards/03-project-recognition-2023.jpg">★ Award</a></h3><p>Client SPOC for Bank Muamalat, shipped to go-live. <strong>Project Recognition Award</strong>.</p></div></li>
           <li class="tl"><span class="tl__year">2024</span><div class="tl__body"><h3>Infosys × Mercedes-Benz <a class="badge-award" href="#awards" data-thumb="assets/awards/04-insta-2024.jpg">★ Award</a></h3><p>Associate Consultant on DNM / Verso, the global dispatch-route engine. <strong>Insta Award</strong> for go-live readiness.</p></div></li>
           <li class="tl"><span class="tl__year">2025</span><div class="tl__body"><h3>RISE Award &amp; Bankly <a class="badge-award" href="#awards" data-thumb="assets/awards/05-rise-2025.jpg">★ Award</a></h3><p><strong>RISE Award FY25</strong>, with client praise for API performance. I shipped <strong>Bankly</strong>, my own cloud-native banking platform on GKE, and 25K+ people see it on LinkedIn.</p></div></li>
-          <li class="tl tl--now"><span class="tl__year">Jan 2026</span><div class="tl__body"><h3>Securin Inc. · Senior Software Engineer</h3><p><em class="serif">"New year, new beginning."</em> Now building in cybersecurity at Securin Labs, IIT Madras Research Park. <span class="mono accent">next chapter: loading<span class="caret">_</span></span></p></div></li>
+          <li class="tl"><span class="tl__year">Jan 2026</span><div class="tl__body"><h3>Securin Inc. · Senior Software Engineer</h3><p><em class="serif">"New year, new beginning."</em> Now building in cybersecurity at Securin Labs, IIT Madras Research Park.</p></div></li>
+          <li class="tl tl--now"><span class="tl__year">Dec 2026</span><div class="tl__body"><h3>Heap-Analyzer AI v0.3.0</h3><p>Released my open-source Java heap-dump analyser: own Rust engine, desktop app, CLI and MCP server. <span class="mono accent">next chapter: loading<span class="caret">_</span></span></p></div></li>
         </ol>
 
         <div class="story__scene" aria-hidden="true">

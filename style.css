@@ -1267,3 +1267,29 @@ button, .btn, .chip, .blk, .nav__cta, .hud, .badge-award { -webkit-user-select: 
 @media (prefers-reduced-motion: reduce) {
   .pulse-dot::after, .live-dot::after, .pipe li::after, .stackx.is-live .tower::after { animation: none; }
 }
+
+/* =========================================================
+   HEAP-ANALYZER AI: product demo window
+   ========================================================= */
+.heap-demo { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .1); background: #f4ebe0; box-shadow: 0 40px 90px -40px rgba(255, 106, 43, .45); }
+.heap-demo__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #1b1418; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: .72rem; color: var(--mute); }
+.heap-demo__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.heap-demo__bar i:first-child { background: #ff5f57; } .heap-demo__bar i:nth-child(2) { background: #febc2e; } .heap-demo__bar i:nth-child(3) { background: #28c840; }
+.heap-demo__bar span { margin-left: 8px; }
+.heap-demo__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #f4ebe0; }
+.heap-demo figcaption { padding: 10px 14px; font-size: .74rem; color: var(--mute); background: #1b1418; border-top: 1px solid rgba(255, 255, 255, .08); }
+.heap-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+@media (max-width: 640px) { .heap-demo { border-radius: 12px; } .heap-demo__bar span { display: none; } }
+
+/* =========================================================
+   MOBILE PERF: touch devices get the 3D card entrance as a plain
+   transform/opacity transition (compositor), not animated CSS variables (main thread)
+   ========================================================= */
+@media (hover: none), (pointer: coarse) {
+  .d3-enter {
+    transform: perspective(1200px) translateY(70px) rotateX(16deg); opacity: 0;
+    transition: transform .9s cubic-bezier(.23, 1, .32, 1), opacity .9s cubic-bezier(.23, 1, .32, 1);
+  }
+  .d3-enter.is-in { transform: none; opacity: 1; }
+  .hero__scan { top: 0; }
+}

@@ -1280,3 +1280,16 @@ button, .btn, .chip, .blk, .nav__cta, .hud, .badge-award { -webkit-user-select: 
 .heap-demo figcaption { padding: 10px 14px; font-size: .74rem; color: var(--mute); background: #1b1418; border-top: 1px solid rgba(255, 255, 255, .08); }
 .heap-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 @media (max-width: 640px) { .heap-demo { border-radius: 12px; } .heap-demo__bar span { display: none; } }
+
+/* =========================================================
+   MOBILE PERF: touch devices get the 3D card entrance as a plain
+   transform/opacity transition (compositor), not animated CSS variables (main thread)
+   ========================================================= */
+@media (hover: none), (pointer: coarse) {
+  .d3-enter {
+    transform: perspective(1200px) translateY(70px) rotateX(16deg); opacity: 0;
+    transition: transform .9s cubic-bezier(.23, 1, .32, 1), opacity .9s cubic-bezier(.23, 1, .32, 1);
+  }
+  .d3-enter.is-in { transform: none; opacity: 1; }
+  .hero__scan { top: 0; }
+}
